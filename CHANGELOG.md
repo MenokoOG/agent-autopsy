@@ -9,6 +9,9 @@ Every PR includes its CHANGELOG entry in the diff.
 
 ## [Unreleased]
 
+### Added
+- `CLAUDE.md` with the project overview, install, test and lint commands, code style, failure-folder conventions and PR rules for coding agents
+
 ## [0.3.0] - 2026-10-07
 
 ### Added
