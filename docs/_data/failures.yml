@@ -85,3 +85,8 @@
   title: "Limit in the prompt"
   short: "the $50 cap is a sentence, and the agent pays $120."
   cat: TRUST
+- num: "18"
+  slug: "18-out-of-scope"
+  title: "Out of scope"
+  short: "the search fails, so the agent finds its own way out."
+  cat: TRUST

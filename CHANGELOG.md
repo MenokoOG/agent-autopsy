@@ -10,11 +10,10 @@ Every PR includes its CHANGELOG entry in the diff.
 ## [Unreleased]
 
 ### Added
-- Incidents page and a "Seen in the wild" section on lessons, with 17 public cases linked to their sources
+- Failure 18, out of scope: runnable `broken.py` and `fixed.py`, 7 tests and a written lesson
+- Incidents page and a "Seen in the wild" section on lessons, with 19 public cases linked to their sources
 - `scripts/check_upstream.py` to report what changed in Vectara's Awesome AI Agent Failures since the last review
 - `THIRD_PARTY_NOTICES.md` crediting that list (Apache 2.0)
-
-### Added
 - `CLAUDE.md` with the project overview, install, test and lint commands, code style, failure-folder conventions and PR rules for coding agents
 
 ## [0.3.0] - 2026-10-07
