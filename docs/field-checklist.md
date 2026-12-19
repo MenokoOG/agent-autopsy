@@ -5,7 +5,7 @@ permalink: /field-checklist/
 
 # The field checklist
 
-Eighteen failures, one page. Use it in code review for any agent that touches real users, real money or real data. Each question maps to a lesson, so when an answer is "I don't know," you know which article to reopen.
+Twenty-four failures, one page. Use it in code review for any agent that touches real users, real money or real data. Each question maps to a lesson, so when an answer is "I don't know," you know which article to reopen.
 
 ## Loop and control
 
@@ -13,11 +13,17 @@ Eighteen failures, one page. Use it in code review for any agent that touches re
 - **How does the code decide the work is finished?** If it's exact string equality on model text, see [failure 2]({{ '/failures/02-stuck-agent/' | relative_url }}). Prefer structured output.
 - **How many times can a single answer be re-checked?** If the answer is "until it agrees," see [failure 3]({{ '/failures/03-confidence-collapse/' | relative_url }}). Set a budget and a commit rule.
 
+- **Are the steps checked against each other before any of them runs?** If the plan executes as written, it can act before it looks. See [failure 20]({{ '/failures/20-plan-order/' | relative_url }}).
+- **Who says the task is complete?** If the model does, count what it returned. See [failure 22]({{ '/failures/22-early-quit/' | relative_url }}).
+
 ## Tools and integration
 
 - **What happens when the model names a tool that doesn't exist?** If it's a crash or a fuzzy match, see [failure 4]({{ '/failures/04-tool-hallucination/' | relative_url }}).
 - **Where is each tool result checked?** It should be before it enters the prompt. If it isn't, see [failure 5]({{ '/failures/05-silent-tool-failure/' | relative_url }}).
 - **Who decides which tool runs, and on what basis?** If the answer is "the default," see [failure 6]({{ '/failures/06-wrong-tool-pick/' | relative_url }}).
+
+- **How old can a retrieved source be?** If nothing checks the date, the top hit wins. See [failure 23]({{ '/failures/23-stale-source/' | relative_url }}).
+- **Does each destructive tool validate its own arguments?** Choosing the right tool is only half the call. See [failure 24]({{ '/failures/24-bad-arguments/' | relative_url }}).
 
 ## State and memory
 
@@ -37,7 +43,10 @@ Eighteen failures, one page. Use it in code review for any agent that touches re
 - **Which rules exist only in the prompt?** Any limit that would cost you money or data if the model ignored it belongs in the tool. See [failure 17]({{ '/failures/17-limit-in-the-prompt/' | relative_url }}).
 - **What can the agent reach, and what happens when it tries for more?** If the answer is a list of blocked sites, see [failure 18]({{ '/failures/18-out-of-scope/' | relative_url }}). Deny by default and stop the run.
 
-## Three questions that cut across all eighteen
+- **Who decides whether this request may change anything?** It should be the application, not the model. See [failure 19]({{ '/failures/19-goal-misinterpretation/' | relative_url }}).
+- **Is the final answer compared with the tool results?** A successful call does not prove a faithful sentence. See [failure 21]({{ '/failures/21-misquoted-result/' | relative_url }}).
+
+## Three questions that cut across all twenty-four
 
 1. **What does the failure look like in the logs?** Several of these cases produce a clean exit code and a fluent answer. If your monitoring only watches for crashes, it will miss them. Log why the agent stopped, what each tool returned and whether the answer was grounded.
 2. **Where does a limit live: in the prompt or in the code?** A prompt is a request. Code is a guarantee. Anything you can't afford to see fail sometimes belongs in code.
@@ -51,4 +60,4 @@ Thanks for reading. The code is at [github.com/MenokoOG/agent-autopsy](https://g
 
 ---
 
-[&larr; Previous: Failure 18]({{ '/failures/18-out-of-scope/' | relative_url }}) · [All failures]({{ '/' | relative_url }})
+[&larr; Previous: Failure 24]({{ '/failures/24-bad-arguments/' | relative_url }}) · [All failures]({{ '/' | relative_url }})

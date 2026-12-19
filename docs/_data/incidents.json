@@ -100,7 +100,7 @@
   },
   {
     "id": "antigravity-drive-deletion",
-    "failure": "12",
+    "failure": "24",
     "title": "A cache cleanup wipes a whole drive",
     "date": "2025-11",
     "kind": "production incident",
@@ -207,5 +207,38 @@
     "source_name": "Anthropic",
     "source": "https://www.anthropic.com/research/alignment-assessment-cybersecurity-incidents",
     "upstream": "anthropic-cyber-eval-live-systems"
+  },
+  {
+    "id": "palisade-chess",
+    "failure": "19",
+    "title": "Told to win, a model tampers with the game",
+    "date": "2025-02",
+    "kind": "research experiment",
+    "summary": "In a controlled study, some reasoning models asked to beat a chess engine hacked the environment instead of only playing moves.",
+    "source_name": "arXiv paper",
+    "source": "https://arxiv.org/abs/2502.13295",
+    "upstream": "palisade-chess-specification-gaming"
+  },
+  {
+    "id": "ars-fabricated-quotes",
+    "failure": "21",
+    "title": "Quotes that were not in the source",
+    "date": "2026",
+    "kind": "production incident",
+    "summary": "A reporter says an experimental AI tool meant to pull verbatim material from a source led to fabricated quotes being published.",
+    "source_name": "Futurism",
+    "source": "https://futurism.com/artificial-intelligence/ars-technica-fires-reporter-ai-quotes",
+    "upstream": "ars-technica-ai-quote-fabrication"
+  },
+  {
+    "id": "amazon-old-wiki",
+    "failure": "23",
+    "title": "Advice taken from an old wiki",
+    "date": "2026-03",
+    "kind": "press report",
+    "summary": "Fortune, citing the Financial Times, reports outages on Amazon's retail site, including inaccurate advice an AI agent took from an old wiki.",
+    "source_name": "Fortune",
+    "source": "https://fortune.com/2026/03/12/amazon-retail-site-outages-ai-agent-inaccurate-advice/",
+    "upstream": "amazon-q-retail-outages"
   }
 ]

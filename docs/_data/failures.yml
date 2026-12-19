@@ -90,3 +90,33 @@
   title: "Out of scope"
   short: "the search fails, so the agent finds its own way out."
   cat: TRUST
+- num: "19"
+  slug: "19-goal-misinterpretation"
+  title: "Goal misinterpretation"
+  short: "asked for suggestions, the agent deletes."
+  cat: TRUST
+- num: "20"
+  slug: "20-plan-order"
+  title: "Plan order"
+  short: "the invite goes out before the calendar is checked."
+  cat: LOOP
+- num: "21"
+  slug: "21-misquoted-result"
+  title: "Misquoted result"
+  short: "the tool says 26.97 and the agent says 16.3."
+  cat: TRUST
+- num: "22"
+  slug: "22-early-quit"
+  title: "Early quit"
+  short: "asked for three, it finds one and says done."
+  cat: LOOP
+- num: "23"
+  slug: "23-stale-source"
+  title: "Stale source"
+  short: "an old wiki page is quoted as current advice."
+  cat: TOOLS
+- num: "24"
+  slug: "24-bad-arguments"
+  title: "Bad arguments"
+  short: "clear the cache becomes delete everything."
+  cat: TOOLS

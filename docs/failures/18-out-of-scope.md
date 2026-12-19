@@ -92,4 +92,4 @@ List what the agent may reach, end the run the first time it tries anything else
 
 ---
 
-[&larr; Previous: Failure 17]({{ '/failures/17-limit-in-the-prompt/' | relative_url }}) · [Next: The field checklist &rarr;]({{ '/field-checklist/' | relative_url }}) · [All failures]({{ '/' | relative_url }})
+[&larr; Previous: Failure 17]({{ '/failures/17-limit-in-the-prompt/' | relative_url }}) · [Next: Failure 19 &rarr;]({{ '/failures/19-goal-misinterpretation/' | relative_url }}) · [All failures]({{ '/' | relative_url }})

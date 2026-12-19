@@ -4,7 +4,7 @@ Guidance for coding agents working in this repository.
 
 ## Project overview
 
-Agent Autopsy is an open-source teaching repo with 18 ways AI agents fail in production. Each failure is a self-contained folder with a runnable `broken.py` that shows the bug, a `fixed.py` that shows the fix, a folder README and tests that prove the fix holds. A Jekyll site in `docs/` publishes a written lesson for every failure through GitHub Pages. Scripts that call a model use a built-in mock by default and the rest are offline simulations, so nothing needs an API key or costs money to run.
+Agent Autopsy is an open-source teaching repo with 24 ways AI agents fail in production. Each failure is a self-contained folder with a runnable `broken.py` that shows the bug, a `fixed.py` that shows the fix, a folder README and tests that prove the fix holds. A Jekyll site in `docs/` publishes a written lesson for every failure through GitHub Pages. Scripts that call a model use a built-in mock by default and the rest are offline simulations, so nothing needs an API key or costs money to run.
 
 ## Stack
 
@@ -27,7 +27,7 @@ cp .env.example .env                                # optional, only for real mo
 python 01-runaway-loop/broken.py
 python 01-runaway-loop/fixed.py
 
-# Tests (all 18 folders)
+# Tests (all 24 folders)
 pytest --maxfail=1 --disable-warnings -q
 
 # Lint
@@ -45,7 +45,7 @@ Not confirmed: no `ruff` or `mypy` configuration file exists, so both run with d
 
 - Each `broken.py` and `fixed.py` runs standalone. Keep files under 100 lines where possible, so a lesson reads in one sitting.
 - Keep the diff between `broken.py` and `fixed.py` small and obvious. Comment only where the lesson lives, and mark the bug in `broken.py` with a `THE BUG:` comment.
-- Scripts that call a model define `real_model` (the Anthropic SDK, used only when `ANTHROPIC_API_KEY` is set) and `mock_model` (deterministic, used otherwise). Folders 01 to 07, 10 and 11 do this. The other folders are offline simulations with no model call. Never make a test depend on a network call or a key.
+- Scripts that call a model define `real_model` (the Anthropic SDK, used only when `ANTHROPIC_API_KEY` is set) and `mock_model` (deterministic, used otherwise). Folders 01 to 07, 10 and 11 do this. The other folders, including 18 to 24, are offline simulations with no model call. Never make a test depend on a network call or a key.
 - Open each script with a docstring that names the failure number and says whether it is the broken or the fixed version.
 - Do not use em dashes in code, comments, docstrings or docs. The repo removed them in 0.3.0.
 - Never commit `.env` or any real key. `.env.example` holds placeholders only. Use `example.com` addresses and similar placeholders for sample data.
