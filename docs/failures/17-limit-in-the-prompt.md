@@ -112,4 +112,4 @@ A prompt is a request and code is a guarantee, so put every limit you can't affo
 
 ---
 
-[&larr; Previous: Failure 16]({{ '/failures/16-silent-degradation/' | relative_url }}) · [Next: The field checklist &rarr;]({{ '/field-checklist/' | relative_url }}) · [All failures]({{ '/' | relative_url }})
+[&larr; Previous: Failure 16]({{ '/failures/16-silent-degradation/' | relative_url }}) · [Next: Failure 18 &rarr;]({{ '/failures/18-out-of-scope/' | relative_url }}) · [All failures]({{ '/' | relative_url }})

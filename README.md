@@ -1,11 +1,11 @@
 # Agent Autopsy
 
-**17 ways AI agents fail in production. Each one runnable. Each one fixed.**
+**24 ways AI agents fail in production. Each one runnable. Each one fixed.**
 Read the series: [The Agent Autopsy](https://menokoog.github.io/agent-autopsy/)
 
 [![The Agent Autopsy site: a retro terminal replays the runaway loop from failure 1](docs/assets/img/screenshot.png)](https://menokoog.github.io/agent-autopsy/)
 
-This is the open-source companion repo for *The Agent Autopsy: 17 Production Disasters, Diagnosed*, a written lesson series by Lawrence Jefferson II (Menoko OG).
+This is the open-source companion repo for *The Agent Autopsy: 24 Production Disasters, Diagnosed*, a written lesson series by Lawrence Jefferson II (Menoko OG).
 
 Most agent courses teach you to build one. This one teaches you what breaks when you do.
 
@@ -13,7 +13,7 @@ Most agent courses teach you to build one. This one teaches you what breaks when
 
 ## Why this exists
 
-If you've shipped an AI agent to production, you already know: the demo works, the prod doesn't. The 17 folders in this repo are the failures we've actually seen, runaway loops that burn tokens overnight, tools that lie silently, agents that fabricate results when they should fail loud.
+If you've shipped an AI agent to production, you already know: the demo works, the prod doesn't. The 24 folders in this repo are failures seen in real agent systems and public reports, runaway loops that burn tokens overnight, tools that lie silently, agents that fabricate results when they should fail loud.
 
 Every failure here has two files:
 
@@ -24,7 +24,7 @@ Read the broken code. Run it. Watch it fail. Then read the fix.
 
 ---
 
-## The 17 Failures
+## The 24 Failures
 
 ### Loop & Control
 1. [Runaway Loop](./01-runaway-loop): agent calls itself forever
@@ -50,6 +50,15 @@ Read the broken code. Run it. Watch it fail. Then read the fix.
 15. [Memory Poisoning](./15-memory-poisoning): a planted fact pays out later
 16. [Silent Degradation](./16-silent-degradation): the metric stays green while the model fails
 17. [Limit in the Prompt](./17-limit-in-the-prompt): a cap that exists only as a sentence
+
+### Added from public failure modes
+18. [Out of Scope](./18-out-of-scope): a dead end becomes a way around the boundary
+19. [Goal Misinterpretation](./19-goal-misinterpretation): asked for suggestions, the agent deletes
+20. [Plan Order](./20-plan-order): the invite goes out before the calendar is checked
+21. [Misquoted Result](./21-misquoted-result): the tool says 26.97 and the agent says 16.3
+22. [Early Quit](./22-early-quit): asked for three, it finds one and says done
+23. [Stale Source](./23-stale-source): an old wiki page is quoted as current advice
+24. [Bad Arguments](./24-bad-arguments): clear the cache becomes delete everything
 
 ---
 

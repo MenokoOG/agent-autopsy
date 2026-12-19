@@ -4,13 +4,13 @@ Guidance for coding agents working in this repository.
 
 ## Project overview
 
-Agent Autopsy is an open-source teaching repo with 17 ways AI agents fail in production. Each failure is a self-contained folder with a runnable `broken.py` that shows the bug, a `fixed.py` that shows the fix, a folder README and tests that prove the fix holds. A Jekyll site in `docs/` publishes a written lesson for every failure through GitHub Pages. Scripts that call a model use a built-in mock by default and the rest are offline simulations, so nothing needs an API key or costs money to run.
+Agent Autopsy is an open-source teaching repo with 24 ways AI agents fail in production. Each failure is a self-contained folder with a runnable `broken.py` that shows the bug, a `fixed.py` that shows the fix, a folder README and tests that prove the fix holds. A Jekyll site in `docs/` publishes a written lesson for every failure through GitHub Pages. Scripts that call a model use a built-in mock by default and the rest are offline simulations, so nothing needs an API key or costs money to run.
 
 ## Stack
 
 - Python (CI uses 3.12). Runtime dependencies: `anthropic`, `python-dotenv`, `requests`. Test dependency: `pytest`.
 - `ruff` and `mypy` are used in CI but are not listed in `requirements.txt`. Install them yourself when you lint locally.
-- Jekyll with a custom theme in `docs/` (layouts, includes, SCSS and JS under `docs/assets/`). The site is not built in CI.
+- Jekyll with a custom theme in `docs/` (layouts, includes, SCSS and JS under `docs/assets/`). CI builds the site and checks that incidents render.
 - GitHub Actions: `.github/workflows/ci.yml`.
 
 ## Commands
@@ -27,17 +27,17 @@ cp .env.example .env                                # optional, only for real mo
 python 01-runaway-loop/broken.py
 python 01-runaway-loop/fixed.py
 
-# Tests (all 17 folders)
+# Tests (all 24 folders)
 pytest --maxfail=1 --disable-warnings -q
 
 # Lint
 ruff check .
 
 # Type check, one file at a time (each folder reuses the module names broken and fixed)
-for f in [0-9]*/*.py [0-9]*/tests/*.py; do mypy "$f" --ignore-missing-imports; done
+for f in [0-9]*/*.py [0-9]*/tests/*.py scripts/*.py tests/*.py; do mypy "$f" --ignore-missing-imports; done
 ```
 
-There is no build step for the Python code. CI runs install, `ruff check .`, the mypy loop and `pytest`, in that order. Run all three before you commit.
+There is no build step for the Python code. CI runs install, `ruff check .`, the mypy loop and `pytest`, in that order, plus a separate site build. Run the three Python checks before you commit.
 
 Not confirmed: no `ruff` or `mypy` configuration file exists, so both run with default settings. There is no documented way to build or preview the Jekyll site locally.
 
@@ -45,7 +45,7 @@ Not confirmed: no `ruff` or `mypy` configuration file exists, so both run with d
 
 - Each `broken.py` and `fixed.py` runs standalone. Keep files under 100 lines where possible, so a lesson reads in one sitting.
 - Keep the diff between `broken.py` and `fixed.py` small and obvious. Comment only where the lesson lives, and mark the bug in `broken.py` with a `THE BUG:` comment.
-- Scripts that call a model define `real_model` (the Anthropic SDK, used only when `ANTHROPIC_API_KEY` is set) and `mock_model` (deterministic, used otherwise). Folders 01 to 07, 10 and 11 do this. The other folders are offline simulations with no model call. Never make a test depend on a network call or a key.
+- Scripts that call a model define `real_model` (the Anthropic SDK, used only when `ANTHROPIC_API_KEY` is set) and `mock_model` (deterministic, used otherwise). Folders 01 to 07, 10 and 11 do this. The other folders, including 18 to 24, are offline simulations with no model call. Never make a test depend on a network call or a key.
 - Open each script with a docstring that names the failure number and says whether it is the broken or the fixed version.
 - Do not use em dashes in code, comments, docstrings or docs. The repo removed them in 0.3.0.
 - Never commit `.env` or any real key. `.env.example` holds placeholders only. Use `example.com` addresses and similar placeholders for sample data.
@@ -85,7 +85,7 @@ Adding a failure means all of these change together:
 ## Branch and PR conventions
 
 - Never commit to `main`. Work on a feature branch and open a pull request into `main`.
-- CI runs on pull requests into `main` and on pushes to `main` and `claude/**` branches. All three checks must pass before merge.
+- CI runs on pull requests into `main` and on pushes to `main` and `claude/**` branches. All checks must pass before merge.
 - Every pull request includes its `CHANGELOG.md` entry under `[Unreleased]` (Keep a Changelog format, Semantic Versioning). The `VERSION` file holds the current release.
 - Update `README.md` and any doc a change makes stale in the same pull request.
 - Agent-private files (`PROJECT.md`, `log/`, `.claude/`, `CLAUDE.local.md`) stay out of the repository. Keep them in your local `.git/info/exclude`.
