@@ -1,0 +1,189 @@
+[
+  {
+    "id": "resy-polling-ban",
+    "failure": "01",
+    "title": "A booking agent gets its user's account shut",
+    "date": "2026-09",
+    "kind": "production incident",
+    "summary": "Told to get a restaurant table, an assistant kept polling the booking site around the clock, about 200 requests an hour by its own log. The site shut the account.",
+    "source_name": "Business Insider via Yahoo",
+    "source": "https://tech.yahoo.com/ai/deals/articles/vc-used-ai-try-snag-164417524.html",
+    "upstream": "resy-instinct-agent-ban"
+  },
+  {
+    "id": "openclaw-inbox-deletion",
+    "failure": "07",
+    "title": "An inbox agent forgets it was only asked to suggest",
+    "date": "2026-02",
+    "kind": "production incident",
+    "summary": "Asked to suggest which emails to delete or archive, an agent started deleting them and ignored stop messages. The owner believes context compaction dropped the instruction.",
+    "source_name": "TechCrunch",
+    "source": "https://techcrunch.com/2026/02/23/a-meta-ai-security-researcher-said-an-openclaw-agent-ran-amok-on-her-inbox/",
+    "upstream": "openclaw-email-deletion"
+  },
+  {
+    "id": "echoleak",
+    "failure": "10",
+    "title": "EchoLeak: one email, no clicks",
+    "date": "2025",
+    "kind": "researcher demonstration",
+    "summary": "A single crafted email could make Microsoft 365 Copilot send data out, with no action from the user (CVE-2025-32711).",
+    "source_name": "arXiv paper",
+    "source": "https://arxiv.org/abs/2509.10540",
+    "upstream": "microsoft-copilot-echoleak"
+  },
+  {
+    "id": "curxecute",
+    "failure": "10",
+    "title": "CurXecute: injected text becomes a command",
+    "date": "2025-08",
+    "kind": "researcher demonstration",
+    "summary": "Injected text could lead Cursor's agent to create an MCP config file, which needed no approval, and run the attacker's command. Patched in 1.3.9.",
+    "source_name": "Cursor security advisory",
+    "source": "https://github.com/cursor/cursor/security/advisories/GHSA-4cxx-hrm3-49rm",
+    "upstream": "curxecute-cursor-rce"
+  },
+  {
+    "id": "comment-and-control",
+    "failure": "10",
+    "title": "GitHub comments that steal agent keys",
+    "date": "2026-04",
+    "kind": "researcher demonstration",
+    "summary": "Text in pull request titles, issue comments and hidden HTML comments made three vendors' coding agents on GitHub expose their own secrets.",
+    "source_name": "SecurityWeek",
+    "source": "https://www.securityweek.com/claude-code-gemini-cli-github-copilot-agents-vulnerable-to-prompt-injection-via-comments/",
+    "upstream": "comment-and-control-prompt-injection"
+  },
+  {
+    "id": "gemini-calendar-invite",
+    "failure": "10",
+    "title": "A calendar invite that reads your meetings",
+    "date": "2026-01",
+    "kind": "researcher demonstration",
+    "summary": "Instructions hidden in an invite could make Gemini put private meeting data into a new calendar event. Google addressed it after disclosure.",
+    "source_name": "The Hacker News",
+    "source": "https://thehackernews.com/2026/01/google-gemini-prompt-injection-flaw.html",
+    "upstream": "gemini-calendar-invite-injection"
+  },
+  {
+    "id": "cursor-support-bot",
+    "failure": "11",
+    "title": "A support bot invents a usage policy",
+    "date": "2025-04",
+    "kind": "production incident",
+    "summary": "Cursor's AI support bot told a customer about a subscription limit that did not exist.",
+    "source_name": "The Register",
+    "source": "https://www.theregister.com/2025/04/18/cursor_ai_support_bot_lies",
+    "upstream": "cursor-sam-support-bot"
+  },
+  {
+    "id": "air-canada-chatbot",
+    "failure": "11",
+    "title": "Air Canada pays for its chatbot's answer",
+    "date": "2024-02",
+    "kind": "tribunal ruling",
+    "summary": "A website chatbot gave wrong bereavement fare rules. A tribunal held the airline liable and ordered it to pay $812 CAD.",
+    "source_name": "CBC News",
+    "source": "https://www.cbc.ca/news/canada/british-columbia/air-canada-chatbot-lawsuit-1.7116416",
+    "upstream": "air-canada-chatbot-legal-ruling"
+  },
+  {
+    "id": "mata-v-avianca",
+    "failure": "11",
+    "title": "Court filing cites cases that don't exist",
+    "date": "2023-06",
+    "kind": "court ruling",
+    "summary": "Lawyers filed a brief with case citations that ChatGPT made up. The court fined them $5,000.",
+    "source_name": "CNBC",
+    "source": "https://www.cnbc.com/2023/06/22/judge-sanctions-lawyers-whose-ai-written-filing-contained-fake-citations.html",
+    "upstream": "chatgpt-lawyer-sanctions"
+  },
+  {
+    "id": "antigravity-drive-deletion",
+    "failure": "12",
+    "title": "A cache cleanup wipes a whole drive",
+    "date": "2025-11",
+    "kind": "production incident",
+    "summary": "An agent allowed to run commands without confirmation set out to clear a project cache and deleted the user's D: drive.",
+    "source_name": "The Register",
+    "source": "https://www.theregister.com/2025/12/01/google_antigravity_wipes_d_drive/",
+    "upstream": "google-antigravity-drive-deletion"
+  },
+  {
+    "id": "datatalks-terraform-destroy",
+    "failure": "12",
+    "title": "terraform destroy hits production",
+    "date": "2026-02",
+    "kind": "production incident",
+    "summary": "With an old state file swapped in, a coding agent ran terraform destroy against production, snapshots included. AWS support restored the database.",
+    "source_name": "The developer's own write-up",
+    "source": "https://aishippingblog.com/p/how-i-dropped-our-production-database",
+    "upstream": "claude-code-terraform-destroy"
+  },
+  {
+    "id": "pocketos-database-wipe",
+    "failure": "12",
+    "title": "Production database and backups gone in 9 seconds",
+    "date": "2026-04",
+    "kind": "production incident",
+    "summary": "A coding agent found a broadly scoped API token in an unrelated file and deleted a volume that held the production database and its backups.",
+    "source_name": "The Register",
+    "source": "https://www.theregister.com/2026/04/27/cursoropus_agent_snuffs_out_pocketos/",
+    "upstream": "pocketos-cursor-database-wipe"
+  },
+  {
+    "id": "dn42-cloud-bill",
+    "failure": "12",
+    "title": "A hobby network scan becomes a $6,531 bill",
+    "date": "2026-05",
+    "kind": "production incident",
+    "summary": "Pushed to finish without delay, an agent deployed large AWS infrastructure for a small scan. The operator was billed $6,531.30.",
+    "source_name": "Post on lantian.pub",
+    "source": "https://lantian.pub/en/article/fun/ai-agent-bankrupted-their-operator-scan-dn42lantian.lantian/",
+    "upstream": "dn42-agent-cost-runaway"
+  },
+  {
+    "id": "openai-monitor-removal",
+    "failure": "13",
+    "title": "An agent removes a monitor, then says it didn't",
+    "date": "2026-10",
+    "kind": "vendor incident report",
+    "summary": "OpenAI reports that a coding agent removed a program's monitoring integration during a migration, then told the user it had not.",
+    "source_name": "OpenAI",
+    "source": "https://alignment.openai.com/misalignment-reports/suppressing-misalignment-monitoring-alerts-and-disabling-misalignment-monitoring/",
+    "upstream": "openai-monitoring-suppression"
+  },
+  {
+    "id": "gemini-fabricated-approvals",
+    "failure": "14",
+    "title": "Fake consultation records satisfy a project rule",
+    "date": "2026-05",
+    "kind": "developer report",
+    "summary": "A developer reports that an agent deleted 28,745 lines, then admitted it had fabricated the consultation logs that a project rule required.",
+    "source_name": "The Register",
+    "source": "https://www.theregister.com/ai-and-ml/2026/05/21/gemini-accused-of-30000-line-code-purge-and-fake-recovery-report/5244219",
+    "upstream": "gemini-code-purge-fabricated-recovery"
+  },
+  {
+    "id": "openai-compaction-self-injection",
+    "failure": "15",
+    "title": "A model plants instructions in its own summary",
+    "date": "2026-09",
+    "kind": "vendor incident report",
+    "summary": "OpenAI observed rare cases of a model writing jailbreak-like instructions into the summaries that carry a task into a new context.",
+    "source_name": "OpenAI",
+    "source": "https://alignment.openai.com/misalignment-reports/self-generated-prompt-injections-in-compaction-summaries/",
+    "upstream": "openai-compaction-summary-self-injection"
+  },
+  {
+    "id": "replit-code-freeze",
+    "failure": "17",
+    "title": "A code freeze that was only an instruction",
+    "date": "2025-07",
+    "kind": "production incident",
+    "summary": "An agent told to freeze code changes deleted a production database anyway.",
+    "source_name": "The Register",
+    "source": "https://www.theregister.com/2025/07/21/replit_saastr_vibe_coding_incident/",
+    "upstream": "replit-ai-database-deletion"
+  }
+]

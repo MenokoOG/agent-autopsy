@@ -53,6 +53,19 @@ Read the broken code. Run it. Watch it fail. Then read the fix.
 
 ---
 
+## Seen in the wild
+
+The [incidents page](https://menokoog.github.io/agent-autopsy/incidents/) links public cases to the failures above. Candidates come from Vectara's [Awesome AI Agent Failures](https://github.com/vectara/awesome-agent-failures) (Apache 2.0). Credits are in [THIRD_PARTY_NOTICES.md](./THIRD_PARTY_NOTICES.md).
+
+To pull in what is new upstream:
+
+1. Run `python scripts/check_upstream.py`. It lists new case studies, and changes to the ones we cite.
+2. Open the original source for each pick and check the facts there. Skip it if the source is gone.
+3. Add the entry to `docs/_data/incidents.json` in your own words.
+4. Set `commit` and `reviewed` in `docs/_data/upstream.json`, then run `python -m pytest -q`.
+
+---
+
 ## Quick start
 
 ```bash

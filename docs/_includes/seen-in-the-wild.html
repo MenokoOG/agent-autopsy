@@ -1,0 +1,10 @@
+{%- assign hits = site.data.incidents | where: "failure", include.num -%}
+{%- if hits.size > 0 -%}
+<h2 id="seen-in-the-wild">Seen in the wild</h2>
+<ul>
+  {%- for i in hits -%}
+  {% include incident.html i=i %}
+  {%- endfor -%}
+</ul>
+<p>Public cases that share this failure shape. The match is our reading of the source, and the code in this lesson does not reproduce these systems. <a href="{{ '/incidents/' | relative_url }}">All incidents and credits</a>.</p>
+{%- endif -%}

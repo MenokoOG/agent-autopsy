@@ -25,8 +25,23 @@ jobs:
       - name: Typecheck
         # Each case folder reuses module names, so check one file at a time.
         run: |
-          for f in [0-9]*/*.py [0-9]*/tests/*.py; do
+          for f in [0-9]*/*.py [0-9]*/tests/*.py scripts/*.py tests/*.py; do
             mypy "$f" --ignore-missing-imports
           done
       - name: Test
         run: pytest --maxfail=1 --disable-warnings -q
+
+  site:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build the Pages site
+        uses: actions/jekyll-build-pages@v1
+        with:
+          source: ./docs
+          destination: ./_site
+      - name: Check incidents rendered
+        run: |
+          grep -q 'terraform destroy hits production' _site/incidents/index.html
+          grep -q 'terraform destroy hits production' _site/failures/12-no-human-brake/index.html
+          ! grep -q 'id="seen-in-the-wild"' _site/failures/02-stuck-agent/index.html

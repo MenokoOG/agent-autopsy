@@ -36,6 +36,7 @@ layout: default
     <article class="art-body">
       <div class="prose" id="prose">
         {{ content }}
+        {% include seen-in-the-wild.html num=me.num %}
       </div>
       <nav class="pn" aria-label="Previous and next failure">
         {%- if prev -%}

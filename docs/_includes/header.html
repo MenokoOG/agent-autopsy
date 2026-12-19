@@ -10,6 +10,7 @@
       {%- if page.layout == 'failure' -%}
       <a href="{{ page.url | relative_url }}" class="on" aria-current="page">Article</a>
       {%- endif -%}
+      <a href="{{ '/incidents/' | relative_url }}"{% if page.url == '/incidents/' %} class="on" aria-current="page"{% endif %}>Incidents</a>
       <a href="{{ '/field-checklist/' | relative_url }}"{% if page.url == '/field-checklist/' %} class="on" aria-current="page"{% endif %}>Checklist</a>
       <button type="button" class="fx-toggle" id="fx-toggle" aria-pressed="true" title="Toggle scanlines, glitch and motion">FX ON</button>
       <a class="ghost-link" href="{{ site.data.site.repo }}" target="_blank" rel="noopener">GitHub ↗</a>
